@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Studios Video Creation Tracker</title>
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--line:#334155;
+--text:#f8fafc;
+--muted:#94a3b8;
+--accent:#22c55e;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+font-family:Arial,sans-serif;
+color:var(--text);
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:20px;
+min-height:100vh;
+}
+.card{
+width:100%;
+max-width:500px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:24px;
+}
+h1{text-align:center}
+p{text-align:center;color:var(--muted)}
+.stat{
+font-size:42px;
+font-weight:bold;
+text-align:center;
+margin:20px 0;
+}
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:var(--accent);
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+.cta{
+display:block;
+text-align:center;
+margin-top:20px;
+padding:14px;
+background:#facc15;
+color:#111;
+text-decoration:none;
+font-weight:bold;
+border-radius:10px;
+}
+footer{
+margin-top:20px;
+font-size:12px;
+color:var(--muted);
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🎬 AI Studios Video Tracker</h1>
+<p>Track how many AI videos you've created this month.</p>
+
+<div class="stat" id="videos">0</div>
+
+<button onclick="addVideo()">+ Created New Video</button>
+<button onclick="resetTracker()">Reset Tracker</button>
+
+<a class="cta" href="https://tinyurl.com/4dr6mcht" target="_blank" rel="noopener sponsored">
+🎁 Get AI Studios & Save 20%
+</a>
+</div>
+
+<footer>
+Progress is stored locally in your browser.<br>
+This page contains an affiliate link and is not affiliated with or endorsed by AI Studios.
+</footer>
+
+<script>
+let count = parseInt(localStorage.getItem("aistudios_videos") || "0");
+
+function render(){
+document.getElementById("videos").innerText=count;
+}
+
+function addVideo(){
+count++;
+localStorage.setItem("aistudios_videos",count);
+render();
+}
+
+function resetTracker(){
+if(confirm("Reset tracker?")){
+count=0;
+localStorage.setItem("aistudios_videos",0);
+render();
+}
+}
+
+render();
+</script>
+
+</body>
+</html>
